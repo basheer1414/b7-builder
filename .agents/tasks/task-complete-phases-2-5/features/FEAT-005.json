@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Completely rebuild RightPanel.tsx to match Figma's right panel design exactly - same dark compact style, all sections (alignment, position/size, auto layout, fill, stroke, border radius, effects, typography, opacity/blend, export), Figma-style inputs, color swatches, section dividers, collapsible sections, and professional dense layout.",
+  "status": "in_progress",
+  "steps": [
+    "1. Rewrite RightPanel.tsx with all 10 sections matching Figma's design panel exactly",
+    "2. Implement compact Figma-style number inputs with label-left/value-right layout",
+    "3. Implement color swatches as small colored rectangles with hex value and opacity",
+    "4. Add alignment tools row at the top",
+    "5. Add collapsible sections with chevrons",
+    "6. Add +/eye toggle buttons for fill/stroke/effects",
+    "7. Implement typography section for text elements",
+    "8. Implement export section",
+    "9. Ensure npm run build passes"
+  ],
+  "acceptance_criteria": [
+    "Panel width is 280-300px matching Figma's actual panel width",
+    "Dark background (#2c2c2c) with thin section dividers",
+    "Compact dense layout with small 10-11px labels",
+    "All 10 sections present and functional",
+    "Number inputs are Figma-style: flat dark bg, no border until hover/focus",
+    "Color swatches are small colored rectangles not native color inputs",
+    "X/Y in one row, W/H in one row with lock aspect ratio",
+    "All property changes call updateElement for real-time canvas updates",
+    "npm run build succeeds without errors"
+  ],
+  "verification": ["Run `npm run build` in /projects/sandbox/b7-builder and confirm zero errors"],
+  "blocked_reason": null,
+  "findings": null
+}
