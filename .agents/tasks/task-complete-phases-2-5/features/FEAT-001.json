@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Phase 2 - Element System: Implement creating, selecting, moving, resizing, and deleting elements on the canvas. Includes element types (rectangle, ellipse, line, text, frame), click-drag drawing, selection with blue border + resize handles, multi-select (Ctrl+click and marquee), delete key, and layers panel showing element hierarchy.",
+  "status": "in_progress",
+  "steps": [
+    "1. Expand src/types/index.ts with element types: CanvasElement (base with id, type, x, y, width, height, rotation, fill, stroke, strokeWidth, opacity, borderRadius, locked, visible, name), TextElement (extends base with text, fontFamily, fontSize, fontWeight, textAlign, textColor), FrameElement (extends base with children array). Add type union DesignElement.",
+    "2. Expand src/store/useStore.ts to add element state: elements array, selectedIds set, addElement, updateElement, deleteElements, selectElement, toggleSelectElement, selectAll, clearSelection, setSelectedIds (for marquee). Add drawing state: isDrawing, drawStart. Add methods for move and resize.",
+    "3. Rewrite src/components/Canvas/Canvas.tsx to render elements from the store. Each element is a div positioned absolutely in the canvas transform container. Implement click-drag to create shapes based on activeTool (rectangle, ellipse, line, text, frame). On mousedown with a creation tool, start drawing; on mousemove update dimensions; on mouseup finalize the element with addElement. For select tool: clicking an element selects it, clicking empty space deselects, Ctrl+click toggles selection.",
+    "4. Create src/components/Canvas/CanvasElement.tsx - renders a single element based on its type (div with background color for rectangles, border-radius 50% for ellipses, thin height for lines, contentEditable or span for text, outlined container for frames). Shows blue border and 8 resize handles (corners + edges) when selected.",
+    "5. Create src/components/Canvas/SelectionBox.tsx - implements marquee/rubber-band selection. When select tool is active and user drags on empty space, draw a blue dashed rectangle and on mouseup select all elements that intersect.",
+    "6. Implement element moving: when select tool is active and user mousedowns on a selected element, dragging moves all selected elements by the delta.",
+    "7. Implement element resizing: when user mousedowns on a resize handle, dragging resizes the element. Support all 8 handles (nw, n, ne, e, se, s, sw, w).",
+    "8. Update src/components/LeftPanel/LeftPanel.tsx layers tab: show a list of all elements from the store with their names and type icons. Clicking a layer selects that element. Selected layers are highlighted.",
+    "9. Add keyboard handler in App.tsx: Delete/Backspace removes selected elements. Ctrl+A selects all.",
+    "10. Ensure npm run build passes with no errors."
+  ],
+  "acceptance_criteria": [
+    "Elements can be created on canvas by click-dragging with rectangle, ellipse, line, text, and frame tools",
+    "Selected elements show blue border and 8 resize handles",
+    "Elements can be moved by dragging when selected with select tool",
+    "Elements can be resized by dragging handles",
+    "Multi-select works with Ctrl+click and marquee selection",
+    "Delete key removes selected elements",
+    "Layers tab shows element list with correct hierarchy",
+    "npm run build succeeds without errors"
+  ],
+  "verification": ["Run `npm run build` in /projects/sandbox/b7-builder and confirm zero errors"],
+  "blocked_reason": null,
+  "findings": ""
+}

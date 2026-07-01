@@ -1,6 +1,6 @@
-import { LayoutTemplate, Component, Palette, Layers, FolderTree, Search } from 'lucide-react';
+import { LayoutTemplate, Component, Palette, Layers, FolderTree, Search, Square, Circle, Minus, Type, Frame } from 'lucide-react';
 import { useStore } from '../../store/useStore';
-import type { LeftPanelTab } from '../../types';
+import type { LeftPanelTab, DesignElement } from '../../types';
 
 const tabs: { tab: LeftPanelTab; icon: React.ReactNode; label: string }[] = [
   { tab: 'templates', icon: <LayoutTemplate size={16} />, label: 'Templates' },
@@ -14,8 +14,25 @@ const templateCategories = ['Landing Pages', 'Dashboards', 'E-commerce', 'Mobile
 const elementCategories = ['Buttons', 'Inputs', 'Cards', 'Navigation', 'Modals', 'Tables'];
 const libraryCategories = ['Icons', 'Illustrations', 'Photos', 'Gradients', 'Patterns'];
 
+function getElementIcon(element: DesignElement) {
+  switch (element.type) {
+    case 'rectangle':
+      return <Square size={14} />;
+    case 'ellipse':
+      return <Circle size={14} />;
+    case 'line':
+      return <Minus size={14} />;
+    case 'text':
+      return <Type size={14} />;
+    case 'frame':
+      return <Frame size={14} />;
+    default:
+      return <Square size={14} />;
+  }
+}
+
 export function LeftPanel() {
-  const { leftPanelTab, setLeftPanelTab } = useStore();
+  const { leftPanelTab, setLeftPanelTab, elements, selectedIds, selectElement } = useStore();
 
   const renderContent = () => {
     switch (leftPanelTab) {
@@ -50,9 +67,32 @@ export function LeftPanel() {
           </div>
         );
       case 'layers':
+        if (elements.length === 0) {
+          return (
+            <div className="flex items-center justify-center h-32 text-gray-500 text-sm">
+              No layers yet
+            </div>
+          );
+        }
         return (
-          <div className="flex items-center justify-center h-32 text-gray-500 text-sm">
-            No layers yet
+          <div className="flex flex-col gap-0.5">
+            {[...elements].reverse().map((element) => {
+              const isSelected = selectedIds.includes(element.id);
+              return (
+                <div
+                  key={element.id}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded cursor-pointer text-sm ${
+                    isSelected
+                      ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
+                      : 'text-gray-300 hover:bg-[#333] border border-transparent'
+                  }`}
+                  onClick={() => selectElement(element.id)}
+                >
+                  <span className="shrink-0 text-gray-400">{getElementIcon(element)}</span>
+                  <span className="truncate">{element.name}</span>
+                </div>
+              );
+            })}
           </div>
         );
       case 'files':
