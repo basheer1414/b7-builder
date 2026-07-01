@@ -3,6 +3,7 @@ import { useStore } from '../../store/useStore';
 import { CanvasElementComponent } from './CanvasElement';
 import { SelectionBox } from './SelectionBox';
 import type { DesignElement, ElementType, ResizeHandle } from '../../types';
+import type { ComponentType } from '../LeftPanel/ComponentLibrary';
 
 function generateId(): string {
   return `el_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
@@ -49,6 +50,108 @@ function getDefaultElement(type: ElementType, x: number, y: number, width: numbe
   }
 
   return base;
+}
+
+function getComponentPreset(componentType: ComponentType, x: number, y: number): DesignElement {
+  const id = generateId();
+  switch (componentType) {
+    case 'button':
+      return {
+        id,
+        type: 'rectangle',
+        x,
+        y,
+        width: 120,
+        height: 40,
+        rotation: 0,
+        fill: '#3b82f6',
+        stroke: '#000',
+        strokeWidth: 0,
+        opacity: 1,
+        borderRadius: 8,
+        locked: false,
+        visible: true,
+        name: 'Button',
+      };
+    case 'card':
+      return {
+        id,
+        type: 'rectangle',
+        x,
+        y,
+        width: 300,
+        height: 200,
+        rotation: 0,
+        fill: '#1e1e1e',
+        stroke: '#333',
+        strokeWidth: 1,
+        opacity: 1,
+        borderRadius: 12,
+        locked: false,
+        visible: true,
+        name: 'Card',
+      };
+    case 'input':
+      return {
+        id,
+        type: 'rectangle',
+        x,
+        y,
+        width: 240,
+        height: 40,
+        rotation: 0,
+        fill: '#1e1e1e',
+        stroke: '#555',
+        strokeWidth: 1,
+        opacity: 1,
+        borderRadius: 6,
+        locked: false,
+        visible: true,
+        name: 'Input',
+      };
+    case 'text-heading':
+      return {
+        id,
+        type: 'text',
+        x,
+        y,
+        width: 200,
+        height: 40,
+        rotation: 0,
+        fill: 'transparent',
+        stroke: '#000',
+        strokeWidth: 0,
+        opacity: 1,
+        borderRadius: 0,
+        locked: false,
+        visible: true,
+        name: 'Heading',
+        text: 'Heading',
+        fontFamily: 'sans-serif',
+        fontSize: 24,
+        fontWeight: 700,
+        textAlign: 'left',
+        textColor: '#ffffff',
+      };
+    case 'image-placeholder':
+      return {
+        id,
+        type: 'rectangle',
+        x,
+        y,
+        width: 200,
+        height: 150,
+        rotation: 0,
+        fill: '#374151',
+        stroke: '#000',
+        strokeWidth: 0,
+        opacity: 1,
+        borderRadius: 8,
+        locked: false,
+        visible: true,
+        name: 'Image Placeholder',
+      };
+  }
 }
 
 type InteractionMode = 'none' | 'drawing' | 'selecting' | 'moving' | 'resizing' | 'panning';
@@ -297,6 +400,22 @@ export function Canvas() {
     }
   };
 
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const componentType = e.dataTransfer.getData('component-type') as ComponentType;
+    if (!componentType) return;
+
+    const canvasPos = screenToCanvas(e.clientX, e.clientY);
+    const newElement = getComponentPreset(componentType, canvasPos.x, canvasPos.y);
+    addElement(newElement);
+    selectElement(newElement.id);
+  };
+
   const getCursor = () => {
     if (activeTool === 'hand') return 'cursor-grab';
     if (activeTool === 'select') return 'cursor-default';
@@ -315,6 +434,8 @@ export function Canvas() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
     >
       {/* Grid overlay */}
       {showGrid && (

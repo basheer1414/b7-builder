@@ -1,5 +1,6 @@
 import { LayoutTemplate, Component, Palette, Layers, FolderTree, Search, Square, Circle, Minus, Type, Frame } from 'lucide-react';
 import { useStore } from '../../store/useStore';
+import { ComponentLibrary } from './ComponentLibrary';
 import type { LeftPanelTab, DesignElement } from '../../types';
 
 const tabs: { tab: LeftPanelTab; icon: React.ReactNode; label: string }[] = [
@@ -11,7 +12,6 @@ const tabs: { tab: LeftPanelTab; icon: React.ReactNode; label: string }[] = [
 ];
 
 const templateCategories = ['Landing Pages', 'Dashboards', 'E-commerce', 'Mobile Apps', 'Forms'];
-const elementCategories = ['Buttons', 'Inputs', 'Cards', 'Navigation', 'Modals', 'Tables'];
 const libraryCategories = ['Icons', 'Illustrations', 'Photos', 'Gradients', 'Patterns'];
 
 function getElementIcon(element: DesignElement) {
@@ -47,15 +47,7 @@ export function LeftPanel() {
           </div>
         );
       case 'elements':
-        return (
-          <div className="flex flex-col gap-1">
-            {elementCategories.map((cat) => (
-              <div key={cat} className="px-3 py-2 text-sm text-gray-300 hover:bg-[#333] rounded cursor-pointer">
-                {cat}
-              </div>
-            ))}
-          </div>
-        );
+        return <ComponentLibrary />;
       case 'library':
         return (
           <div className="flex flex-col gap-1">
