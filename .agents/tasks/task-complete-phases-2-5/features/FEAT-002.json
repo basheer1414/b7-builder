@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Phase 3 - Right Panel Properties: When an element is selected, the right panel shows editable properties (position, size, rotation, fill, stroke, border radius, opacity, and text-specific properties). Changes instantly update the canvas.",
+  "status": "completed",
+  "steps": [
+    "1. Rewrite src/components/RightPanel/RightPanel.tsx to read selectedIds from the store and the first selected element's data. When an element is selected, show property sections instead of the empty state.",
+    "2. Add Position & Size section: numeric inputs for X, Y, W (width), H (height), and Rotation. Each input calls updateElement on change.",
+    "3. Add Fill section: a color input (type='color') for the fill property. Include an opacity slider.",
+    "4. Add Stroke section: color input for stroke color, numeric input for stroke width.",
+    "5. Add Border Radius section: numeric input for borderRadius.",
+    "6. Add Opacity section: a range slider (0-100) that maps to 0-1 opacity.",
+    "7. Add Text Properties section (shown only when selected element is type 'text'): inputs for font family (dropdown with common fonts), font size, font weight (dropdown), text color, text alignment (left/center/right/justify buttons).",
+    "8. Style all inputs to match the dark theme (bg-[#1e1e1e], border-[#333], text-white, small text). Use the existing app design language.",
+    "9. Ensure npm run build passes with no errors."
+  ],
+  "acceptance_criteria": [
+    "Selecting an element shows its properties in the right panel",
+    "Changing X, Y, W, H values updates element position/size on canvas immediately",
+    "Changing fill color updates element fill on canvas",
+    "Changing stroke color and width updates the element",
+    "Changing border radius updates the element",
+    "Changing opacity updates the element",
+    "Text elements show additional text properties (font, size, weight, color, alignment)",
+    "No element selected shows 'No element selected' empty state",
+    "npm run build succeeds without errors"
+  ],
+  "verification": ["Run `npm run build` in /projects/sandbox/b7-builder and confirm zero errors"],
+  "blocked_reason": null,
+  "findings": "Build passes cleanly. Used lucide-react AlignLeft/AlignCenter/AlignRight icons for text alignment. Used type narrowing with type assertion for TextElement. All property sections implemented with compact dark-themed inputs."
+}

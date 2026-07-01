@@ -1,0 +1,25 @@
+{
+  "project_type": "Vite + React 19 + TypeScript SPA - visual UI/UX design builder (Figma-like)",
+  "language": "TypeScript/React",
+  "build_system": "Vite with @vitejs/plugin-react and @tailwindcss/vite. Build via tsc -b && vite build.",
+  "test_framework": "No test framework configured. Verification is via build success.",
+  "build_command": "npm run build",
+  "test_command": "npm run build",
+  "verification_instructions": "Run npm run build. TypeScript strict mode with noUnusedLocals and noUnusedParameters enforced.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "npm install in /projects/sandbox/b7-builder",
+  "environment_constraints": "OPEN_INTERNET mode. React 19, TypeScript 6, Vite 8. tsconfig enforces noUnusedLocals, noUnusedParameters, verbatimModuleSyntax, erasableSyntaxOnly (no enums, use type imports).",
+  "contribution_requirements": "Code must build without errors before pushing. Use 'type' imports for type-only imports due to verbatimModuleSyntax.",
+  "key_patterns": "Zustand store at src/store/useStore.ts. Types at src/types/index.ts. Components in src/components/<Name>/<Name>.tsx. Tailwind 4 via @import 'tailwindcss'. Dark theme with bg-[#1e1e1e], bg-[#252525], border-[#333] color scheme. Lucide icons.",
+  "relevant_files": [
+    "src/store/useStore.ts",
+    "src/types/index.ts",
+    "src/components/Canvas/Canvas.tsx",
+    "src/components/LeftPanel/LeftPanel.tsx",
+    "src/components/RightPanel/RightPanel.tsx",
+    "src/components/BottomPanel/BottomPanel.tsx",
+    "src/components/TopBar/TopBar.tsx",
+    "src/App.tsx"
+  ],
+  "directory_structure": "src/ contains App.tsx (root), main.tsx (entry), index.css (global styles), types/ (type definitions), store/ (Zustand state), components/ (TopBar, LeftPanel, RightPanel, BottomPanel, Canvas). Each component has its own directory."
+}

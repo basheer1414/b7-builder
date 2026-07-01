@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Phase 4 - Component Library: The Elements tab in the left panel shows draggable pre-styled components (Button, Card, Input, Text heading, Image placeholder). Dragging from the panel onto the canvas creates a new element with pre-set styles matching the dark/modern theme.",
+  "status": "completed",
+  "steps": [
+    "1. Create src/components/LeftPanel/ComponentLibrary.tsx with a list of library components: Button, Card, Input, Text Heading, Image Placeholder. Each shown as a small preview with the component name.",
+    "2. Implement drag-and-drop: each library item is draggable (uses HTML5 drag API or onMouseDown approach). On drag start, store component type in dataTransfer or a store ref. The Canvas listens for drop events and creates the appropriate element at the drop position.",
+    "3. Define component presets: Button (rectangle with rounded corners, blue fill, text 'Button'), Card (rectangle with rounded corners, dark fill, larger size), Input (rectangle with border, dark fill, placeholder text), Text Heading (text element with large font), Image Placeholder (rectangle with gray fill and 'Image' text or icon).",
+    "4. Update src/components/LeftPanel/LeftPanel.tsx to render ComponentLibrary when the 'elements' tab is active instead of the static category list.",
+    "5. Update Canvas.tsx to handle drop events: convert screen coordinates to canvas coordinates accounting for pan and zoom, then create the element at that position.",
+    "6. Ensure npm run build passes with no errors."
+  ],
+  "acceptance_criteria": [
+    "Elements tab shows 5 draggable component previews (Button, Card, Input, Text Heading, Image Placeholder)",
+    "Dragging a component from the left panel onto the canvas creates a new element",
+    "Created elements have appropriate pre-set styles (colors, sizes, border radius)",
+    "Drop position correctly accounts for canvas pan and zoom",
+    "npm run build succeeds without errors"
+  ],
+  "verification": ["Run `npm run build` in /projects/sandbox/b7-builder and confirm zero errors"],
+  "blocked_reason": null,
+  "findings": "Build passes cleanly. ComponentLibrary exports a ComponentType type used by Canvas.tsx for the drop handler. The screenToCanvas helper already handles pan/zoom conversion so drop coordinates are correctly mapped. Used HTML5 drag API with dataTransfer.setData/getData for the component type string."
+}

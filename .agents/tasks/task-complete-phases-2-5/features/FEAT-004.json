@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Phase 5 - Code Sync (Canvas to Code): The bottom panel generates real code for the selected element or full page. Supports JSX, HTML, CSS, and Tailwind tabs. Code updates in real-time when canvas changes. Copy button copies code to clipboard.",
+  "status": "completed",
+  "steps": [
+    "1. Create src/utils/codeGenerator.ts with functions: generateJSX(element), generateHTML(element), generateCSS(element), generateTailwind(element). Each takes a DesignElement and returns a formatted code string. Also add generatePageJSX(elements[]), generatePageHTML(elements[]), generatePageCSS(elements[]), generatePageTailwind(elements[]) for full page output.",
+    "2. For JSX generation: output a React component with inline styles or className. Rectangle becomes <div>, ellipse becomes <div> with borderRadius 50%, text becomes <p> or <h1>-<h6>, frame becomes a container <div> with children, line becomes <hr> or <div> with height:1px.",
+    "3. For HTML generation: similar to JSX but with class= instead of className=, style attributes as strings.",
+    "4. For CSS generation: output the element as a CSS class with all its visual properties (position, size, colors, borders, etc.).",
+    "5. For Tailwind generation: map element properties to Tailwind utility classes (w-[], h-[], bg-[], rounded-[], border-[], opacity-[], etc.).",
+    "6. Rewrite src/components/BottomPanel/BottomPanel.tsx to import codeGenerator and use it. If an element is selected, show code for that element. If nothing is selected, show code for the full page (all elements). Switch between tabs to see different code formats.",
+    "7. Implement the Copy button: onClick copies the current code string to navigator.clipboard.writeText(). Show a brief 'Copied!' feedback.",
+    "8. Ensure code updates reactively when elements change (the component reads from the store, so re-renders on element updates).",
+    "9. Ensure npm run build passes with no errors."
+  ],
+  "acceptance_criteria": [
+    "Bottom panel shows generated JSX code for selected element",
+    "Switching to HTML tab shows valid HTML",
+    "Switching to CSS tab shows CSS class definition",
+    "Switching to Tailwind tab shows Tailwind utility classes",
+    "When no element is selected, shows code for all elements on the page",
+    "Code updates in real-time when element properties change on canvas",
+    "Copy button copies code to clipboard and shows feedback",
+    "npm run build succeeds without errors"
+  ],
+  "verification": ["Run `npm run build` in /projects/sandbox/b7-builder and confirm zero errors"],
+  "blocked_reason": null,
+  "findings": "Build passes cleanly. Created src/utils/codeGenerator.ts with all 8 generator functions. Rewrote BottomPanel to reactively show code for selected element or full page. Copy button with 2-second Copied! feedback implemented."
+}
